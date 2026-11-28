@@ -1,7 +1,7 @@
 {
-  "name": "골드타임",
-  "short_name": "골드타임",
-  "description": "인생의 황금 시간, 골드타임과 함께. 부산 어르신 모임 회원가입.",
+  "name": "윤슬살롱 YOONSEUL SALON",
+  "short_name": "윤슬살롱",
+  "description": "반짝이는 인생을 함께, 윤슬살롱. A sparkling life, together — Yoonseul Salon. 부산 연산동·수영·영도 어르신 모임 회원가입.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

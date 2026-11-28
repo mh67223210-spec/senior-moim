@@ -1,4 +1,4 @@
-const CACHE = "senior-moim-v4";
+const CACHE = "senior-moim-v5";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const PRECACHE = [
   "./styles.css",
   "./app.js",
   "./config.js",
+  "./i18n.js",
   "./manifest.json",
   "./icons/logo.svg",
   "./icons/logo-on-dark.svg",

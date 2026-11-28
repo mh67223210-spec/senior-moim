@@ -1,8 +1,10 @@
-# 골드타임 회원가입 앱
+# 윤슬살롱 (YOONSEUL SALON) 회원가입 앱
 
 스마트폰에서 바로 열리는 회원가입 페이지입니다.
 
 **주소:** https://mh67223210-spec.github.io/senior-moim/
+
+상단의 한글 | EN 버튼으로 한국어와 영어를 바꿀 수 있습니다. 기본 언어는 한국어입니다.
 
 ## 이름·연락처·사업자 정보 바꾸기
 
@@ -10,7 +12,9 @@
 
 ```js
 window.APP_CONFIG = {
-  name: "골드타임",
+  name: "윤슬살롱",
+  nameEn: "Yoonseul Salon",
+  nameEnMark: "YOONSEUL SALON",
   phone: "[연락처]",              // 예: "010-1234-5678"
   email: "mh67223210@gmail.com",
   representative: "[대표자 성명]",  // 푸터에 표시
@@ -28,6 +32,7 @@ window.APP_CONFIG = {
 신청 내용은 formsubmit.co를 통해 `mh67223210@gmail.com` 메일로 도착합니다.
 첫 신청 때 formsubmit에서 보내는 **확인 메일**의 링크를 한 번 눌러 주셔야
 그다음 신청이 메일함으로 들어옵니다. 결제는 앱에서 받지 않습니다.
+이메일로 도착하는 신청 항목 이름은 한국어로 유지됩니다.
 
 ## 홈 화면에 추가
 

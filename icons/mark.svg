@@ -1,17 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="골드타임">
-  <circle cx="64" cy="64" r="46" fill="none" stroke="#D4AF62" stroke-width="3.2"/>
-  <circle cx="64" cy="64" r="39" fill="none" stroke="#D4AF62" stroke-width="1.15" opacity="0.9"/>
-  <line x1="64.00" y1="35.00" x2="64.00" y2="26.50" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
-  <line x1="80.50" y1="35.42" x2="82.75" y2="31.52" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="92.58" y1="47.50" x2="96.48" y2="45.25" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="93.00" y1="64.00" x2="101.50" y2="64.00" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
-  <line x1="92.58" y1="80.50" x2="96.48" y2="82.75" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="80.50" y1="92.58" x2="82.75" y2="96.48" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="64.00" y1="93.00" x2="64.00" y2="101.50" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
-  <line x1="47.50" y1="92.58" x2="45.25" y2="96.48" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="35.42" y1="80.50" x2="31.52" y2="82.75" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="35.00" y1="64.00" x2="26.50" y2="64.00" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
-  <line x1="35.42" y1="47.50" x2="31.52" y2="45.25" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <line x1="47.50" y1="35.42" x2="45.25" y2="31.52" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
-  <circle cx="64" cy="61" r="14.5" fill="#D4AF62"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="윤슬살롱">
+  <ellipse cx="64" cy="74" rx="46" ry="28" fill="none" stroke="#D4AF62" stroke-width="1.05" opacity="0.35"/>
+  <ellipse cx="64" cy="74" rx="36" ry="21.5" fill="none" stroke="#D4AF62" stroke-width="1.45" opacity="0.62"/>
+  <ellipse cx="64" cy="74" rx="26" ry="15.2" fill="none" stroke="#D4AF62" stroke-width="1.9" opacity="0.88"/>
+  <ellipse cx="64" cy="74" rx="16" ry="9" fill="none" stroke="#E8C872" stroke-width="2.15"/>
+  <ellipse cx="64" cy="73.2" rx="6.2" ry="3.4" fill="#D4AF62" opacity="0.95"/>
+  <path d="M64,34.5 L66.53,43.47 L75.5,46 L66.53,48.53 L64,57.5 L61.47,48.53 L52.5,46 L61.47,43.47 Z" fill="#E8C872"/>
+<circle cx="64" cy="46" r="1.61" fill="#FFF8E8"/>
+  <path d="M92,47.8 L93.364,52.636 L98.2,54 L93.364,55.364 L92,60.2 L90.636,55.364 L85.8,54 L90.636,52.636 Z" fill="#D4AF62"/>
+<circle cx="92" cy="54" r="0.87" fill="#E8C872"/>
+  <path d="M38,53.4 L39.012,56.988 L42.6,58 L39.012,59.012 L38,62.6 L36.988,59.012 L33.4,58 L36.988,56.988 Z" fill="#E8C872"/>
+  <path d="M84,32.4 L84.792,35.208 L87.6,36 L84.792,36.792 L84,39.6 L83.208,36.792 L80.4,36 L83.208,35.208 Z" fill="#D4AF62"/>
 </svg>

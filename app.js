@@ -2,7 +2,9 @@
   "use strict";
 
   const cfg = window.APP_CONFIG || {
-    name: "골드타임",
+    name: "윤슬살롱",
+    nameEn: "Yoonseul Salon",
+    nameEnMark: "YOONSEUL SALON",
     phone: "[연락처]",
     email: "mh67223210@gmail.com",
     representative: "[대표자 성명]",
@@ -19,9 +21,9 @@
     return !value || String(value).indexOf("[") !== -1;
   }
 
-  function applyConfig() {
+  function applyBindings() {
     const bindings = {
-      name: cfg.name || "골드타임",
+      name: cfg.name || "윤슬살롱",
       phone: cfg.phone || "[연락처]",
       representative: cfg.representative || "[대표자 성명]",
       businessNumber: cfg.businessNumber || "[사업자등록번호]",
@@ -35,25 +37,25 @@
         else el.classList.remove("is-placeholder");
       });
     });
+  }
 
-    document.title = (cfg.name || "골드타임") + " 회원가입";
-    const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-    if (appleTitle) appleTitle.setAttribute("content", cfg.name || "골드타임");
-
+  function applyChrome() {
     const themeColor = $("#theme-color-meta");
     if (themeColor) themeColor.setAttribute("content", "#0F1C2E");
 
     const manifest = {
-      name: cfg.name || "골드타임",
-      short_name: cfg.name || "골드타임",
-      description: "인생의 황금 시간, 골드타임과 함께. 부산 어르신 모임 회원가입.",
+      name: (cfg.name || "윤슬살롱") + " " + (cfg.nameEnMark || "YOONSEUL SALON"),
+      short_name: cfg.name || "윤슬살롱",
+      description: (typeof t === "function")
+        ? t("meta.description")
+        : "반짝이는 인생을 함께, 윤슬살롱. 부산 연산동·수영·영도 어르신 모임 회원가입.",
       start_url: "./index.html",
       scope: "./",
       display: "standalone",
       orientation: "portrait",
       background_color: "#F6F1E6",
       theme_color: "#0F1C2E",
-      lang: "ko",
+      lang: (typeof getLang === "function" ? getLang() : "ko"),
       icons: [
         { src: "./icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
         { src: "./icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -68,7 +70,7 @@
     if (callBtn && hasPhone) {
       callBtn.href = "tel:" + cfg.phone.replace(/[^0-9+]/g, "");
       callBtn.classList.add("is-visible");
-      callBtn.setAttribute("aria-label", cfg.phone + "로 전화하기");
+      callBtn.setAttribute("aria-label", t("aria.callWith", { phone: cfg.phone }));
     }
 
     const donePhone = $("#done-phone");
@@ -76,7 +78,7 @@
       if (hasPhone) {
         donePhone.classList.remove("hidden");
         $("#done-phone-link").href = "tel:" + cfg.phone.replace(/[^0-9+]/g, "");
-        $("#done-phone-link").textContent = cfg.phone + "로 전화하기";
+        $("#done-phone-link").textContent = t("aria.callWith", { phone: cfg.phone });
       } else {
         donePhone.classList.add("hidden");
       }
@@ -88,14 +90,25 @@
     }
 
     const contactPhone = $("#contact-phone-value");
-    if (contactPhone && hasPhone) {
-      contactPhone.innerHTML = "";
-      const a = document.createElement("a");
-      a.href = "tel:" + cfg.phone.replace(/[^0-9+]/g, "");
-      a.textContent = cfg.phone;
-      contactPhone.appendChild(a);
+    if (contactPhone) {
+      if (hasPhone) {
+        contactPhone.removeAttribute("data-i18n");
+        contactPhone.innerHTML = "";
+        const a = document.createElement("a");
+        a.href = "tel:" + cfg.phone.replace(/[^0-9+]/g, "");
+        a.textContent = cfg.phone;
+        contactPhone.appendChild(a);
+      } else {
+        contactPhone.setAttribute("data-i18n", "contact.phonePending");
+        contactPhone.textContent = t("contact.phonePending");
+      }
     }
+  }
 
+  function applyConfig() {
+    if (typeof applyI18n === "function") applyI18n();
+    applyBindings();
+    applyChrome();
     document.documentElement.classList.add("ready");
   }
 
@@ -217,7 +230,7 @@
     const tier = selectedValue("tier");
     const submit = $("#submit-btn");
     if (submit) {
-      submit.textContent = tier === "general" || !tier ? "가입 신청하기" : "알림 신청하기";
+      submit.textContent = tier === "general" || !tier ? t("form.submit") : t("form.submitNotify");
     }
   }
 
@@ -230,17 +243,17 @@
     const agree = $("#field-agree").checked;
 
     if (!name) {
-      setError("field-name", "이름을 입력해 주세요.");
+      setError("field-name", t("err.name"));
       ok = false;
     } else {
       setError("field-name", "");
     }
 
     if (!phone) {
-      setError("field-phone", "연락처를 입력해 주세요.");
+      setError("field-phone", t("err.phone"));
       ok = false;
     } else if (!validPhone(phone)) {
-      setError("field-phone", "연락처를 확인해 주세요. 예: 010-1234-5678");
+      setError("field-phone", t("err.phoneInvalid"));
       ok = false;
     } else {
       setError("field-phone", "");
@@ -250,7 +263,7 @@
     const hubErr = $("#err-hub");
     if (!hub) {
       hubGroup.classList.add("is-invalid");
-      hubErr.textContent = "희망 거점을 선택해 주세요.";
+      hubErr.textContent = t("err.hub");
       hubErr.classList.add("is-visible");
       ok = false;
     } else {
@@ -259,7 +272,7 @@
     }
 
     if (!tier) {
-      $("#err-tier").textContent = "희망 등급을 선택해 주세요.";
+      $("#err-tier").textContent = t("err.tier");
       $("#err-tier").classList.add("is-visible");
       ok = false;
     } else {
@@ -268,7 +281,7 @@
 
     const agreeErr = $("#err-agree");
     if (!agree) {
-      agreeErr.textContent = "개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.";
+      agreeErr.textContent = t("err.agree");
       agreeErr.classList.add("is-visible");
       ok = false;
     } else {
@@ -312,7 +325,7 @@
     const btn = $("#submit-btn");
     btn.disabled = true;
     const prev = btn.textContent;
-    btn.textContent = "보내는 중…";
+    btn.textContent = t("form.sending");
 
     try {
       const res = await fetch(FORM_ENDPOINT, {
@@ -329,20 +342,18 @@
       } catch (_) {}
 
       if (!res.ok && !(data && (data.success === "true" || data.success === true))) {
-        throw new Error((data && data.message) || "전송에 실패했습니다.");
+        throw new Error((data && data.message) || t("err.send"));
       }
 
-      $("#done-title").textContent = isNotify
-        ? "알림 신청이 접수되었습니다"
-        : "가입 신청이 접수되었습니다";
-      $("#done-lead").textContent = "담당자가 연락드릴게요.";
+      $("#done-title").textContent = isNotify ? t("done.notifyTitle") : t("done.joinTitle");
+      $("#done-lead").textContent = t("done.lead");
       $("#signup-form").reset();
       updateChoiceStyles();
       go("done");
     } catch (err) {
       status.textContent =
-        "신청을 보내지 못했습니다. 인터넷 연결을 확인하신 뒤 다시 시도해 주세요." +
-        (hasPhone ? " 급하시면 " + cfg.phone + "로 전화해 주셔도 됩니다." : "");
+        t("err.send") +
+        (hasPhone ? t("err.sendPhone", { phone: cfg.phone }) : "");
       status.classList.add("is-error");
       status.scrollIntoView({ behavior: "smooth", block: "center" });
     } finally {
@@ -352,7 +363,22 @@
   }
 
   /* ---------- init ---------- */
+  window.afterLangChange = function () {
+    applyBindings();
+    applyChrome();
+    updateChoiceStyles();
+    if (document.querySelector(".field-error.is-visible, .form-status.is-error")) {
+      const status = $("#form-status");
+      if (status && status.classList.contains("is-error")) {
+        status.textContent = t("err.send") + (hasPhone ? t("err.sendPhone", { phone: cfg.phone }) : "");
+      } else {
+        validate();
+      }
+    }
+  };
+
   function init() {
+    if (typeof bindLangToggle === "function") bindLangToggle();
     applyConfig();
 
     document.body.addEventListener("click", (e) => {

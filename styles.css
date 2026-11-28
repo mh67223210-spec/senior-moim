@@ -1,4 +1,4 @@
-/* 골드타임 — 큰 글씨, 높은 대비, 네이비·골드 톤 */
+/* 윤슬살롱 — 큰 글씨, 높은 대비, 네이비·골드 톤 */
 
 :root {
   --navy: #0F1C2E;
@@ -81,9 +81,40 @@ a { color: inherit; }
   text-decoration: none;
 }
 .logo {
-  height: 36px;
+  height: 42px;
   width: auto;
-  max-width: 220px;
+  max-width: min(240px, calc(100vw - 172px));
+}
+
+.lang-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: stretch;
+  height: 40px;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.lang-toggle button {
+  min-width: 44px;
+  padding: 0 11px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.lang-toggle button.is-active {
+  background: var(--navy);
+  color: #fff;
+}
+.lang-toggle button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
 }
 
 .header-join {
@@ -948,4 +979,17 @@ body.is-page { padding-bottom: 0; background: var(--ivory); }
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* English: slightly more open tracking for readability */
+html[data-lang="en"] {
+  letter-spacing: 0;
+}
+html[data-lang="en"] .hero-tag,
+html[data-lang="en"] .section-title,
+html[data-lang="en"] .tier-name {
+  letter-spacing: -0.02em;
+}
+html[data-lang="en"] .hero-tag {
+  font-size: 28px;
 }
