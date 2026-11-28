@@ -23,5 +23,12 @@ window.APP_CONFIG = {
   // ----- 아래 세 항목은 앱 하단(푸터)에 그대로 표시됩니다 -----
   representative: "[대표자 성명]",
   businessNumber: "[사업자등록번호]",
-  address: "[사업장 주소]"
+  address: "[사업장 주소]",
+
+  // ----- 회원 로그인 (Supabase) -----
+  // 준비되면 대괄호를 지우고 프로젝트 값을 붙여 넣으세요.
+  // 예: "https://abcdxyz.supabase.co"
+  supabaseUrl: "[SUPABASE_URL]",
+  // 예: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."  (anon / public 키만 넣습니다)
+  supabaseAnonKey: "[SUPABASE_ANON_KEY]"
 };

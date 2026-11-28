@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="./styles.css" />
   <script src="./config.js"></script>
   <script src="./i18n.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./auth.js"></script>
   <script>
     setTimeout(function () { document.documentElement.classList.add("ready"); }, 800);
   </script>
@@ -42,7 +44,9 @@
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
       </a>
-      <button type="button" class="header-join" data-go="signup" data-i18n="header.join">가입</button>
+      <button type="button" class="header-login" id="header-login" data-go="login" data-i18n="header.login">로그인</button>
+      <button type="button" class="header-join" id="header-join" data-go="signup" data-i18n="header.join">가입</button>
+      <button type="button" class="header-join header-mypage hidden" id="header-mypage" data-go="mypage" data-i18n="header.mypage">내정보</button>
     </header>
 
     <!-- 소개 -->
@@ -356,6 +360,19 @@
             <p class="field-error" id="err-field-phone" role="alert"></p>
           </div>
 
+          <div class="field auth-only hidden" id="signup-password-fields">
+            <label class="label" for="field-password"><span data-i18n="form.password">비밀번호</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="password" id="field-password" autocomplete="new-password" minlength="6" placeholder="6자리 이상" data-i18n-placeholder="form.passwordPh" />
+            <p class="field-hint" data-i18n="form.passwordHelp">로그인할 때 쓰실 비밀번호입니다. 6자리 이상으로 정해 주세요.</p>
+            <p class="field-error" id="err-field-password" role="alert"></p>
+          </div>
+
+          <div class="field auth-only hidden" id="signup-password-confirm-field">
+            <label class="label" for="field-password-confirm"><span data-i18n="form.passwordConfirm">비밀번호 확인</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="password" id="field-password-confirm" autocomplete="new-password" minlength="6" placeholder="6자리 이상" data-i18n-placeholder="form.passwordPh" />
+            <p class="field-error" id="err-field-password-confirm" role="alert"></p>
+          </div>
+
           <div class="field">
             <p class="label" id="hub-label"><span data-i18n="form.hub">희망 거점</span> <span class="req" aria-hidden="true">*</span></p>
             <div class="choice-group" id="hub-group" role="radiogroup" aria-labelledby="hub-label">
@@ -542,6 +559,76 @@
       </div>
     </section>
 
+    <!-- 로그인 -->
+    <section class="screen" id="screen-login" aria-label="로그인" data-i18n-aria="aria.login">
+      <div class="section">
+        <p class="kicker" data-i18n="login.kicker">회원</p>
+        <h1 class="section-title" data-i18n="login.title">로그인</h1>
+        <p class="section-lead" data-i18n="login.lead">가입하실 때 남기신 휴대폰 번호와 비밀번호로 들어와 주세요. 카카오 계정으로도 로그인할 수 있습니다.</p>
+
+        <p class="notice-box" id="login-unconfigured" hidden>
+          <span data-i18n="login.unconfigured">로그인 연결을 준비 중입니다. 지금은 회원가입 신청만 남겨 주세요.</span>
+        </p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label class="label" for="login-phone"><span data-i18n="form.phone">연락처</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="login-phone" autocomplete="tel" inputmode="numeric" required placeholder="010-1234-5678" />
+            <p class="field-error" id="err-login-phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="login-password"><span data-i18n="form.password">비밀번호</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="password" id="login-password" autocomplete="current-password" required placeholder="6자리 이상" data-i18n-placeholder="form.passwordPh" />
+            <p class="field-error" id="err-login-password" role="alert"></p>
+          </div>
+          <p class="form-status" id="login-status" role="alert"></p>
+          <button type="submit" class="btn btn-primary" id="login-submit" data-i18n="login.submit">로그인</button>
+        </form>
+
+        <p class="login-or" id="login-or"><span data-i18n="login.or">또는</span></p>
+        <button type="button" class="btn btn-kakao" id="login-kakao" data-i18n="login.kakao">카카오 계정으로 로그인</button>
+        <div class="actions" style="margin-top:20px">
+          <button type="button" class="btn btn-ghost" data-go="signup" data-i18n="login.toSignup">아직 회원이 아니시면 회원가입</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 내 정보 -->
+    <section class="screen" id="screen-mypage" aria-label="내 정보" data-i18n-aria="aria.mypage">
+      <div class="section">
+        <p class="kicker" data-i18n="mypage.kicker">회원</p>
+        <h1 class="section-title" data-i18n="mypage.title">내 정보</h1>
+        <p class="section-lead" data-i18n="mypage.lead">가입하신 정보입니다.</p>
+        <p class="field-hint" id="mypage-provider"></p>
+
+        <ul class="footer-rows member-rows" id="mypage-details">
+          <li><span class="k" data-i18n="mypage.name">이름</span><span class="v" id="mypage-name">-</span></li>
+          <li><span class="k" data-i18n="mypage.phone">연락처</span><span class="v" id="mypage-phone">-</span></li>
+          <li><span class="k" data-i18n="mypage.hub">거점</span><span class="v" id="mypage-hub">-</span></li>
+          <li><span class="k" data-i18n="mypage.tier">회원 등급</span><span class="v" id="mypage-tier">-</span></li>
+        </ul>
+
+        <div class="notice-box hidden" id="mypage-complete">
+          <h2 data-i18n="mypage.completeTitle">회원 정보를 보완해 주세요</h2>
+          <p data-i18n="mypage.completeLead">카카오로 들어오셨다면 이름과 연락처를 남겨 주세요.</p>
+          <div class="field">
+            <label class="label" for="mypage-edit-name"><span data-i18n="form.name">이름</span></label>
+            <input type="text" id="mypage-edit-name" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label class="label" for="mypage-edit-phone"><span data-i18n="form.phone">연락처</span></label>
+            <input type="tel" id="mypage-edit-phone" autocomplete="tel" inputmode="numeric" placeholder="010-1234-5678" />
+          </div>
+          <p class="form-status" id="mypage-complete-status" role="alert"></p>
+          <button type="button" class="btn btn-primary" id="mypage-save" data-i18n="mypage.save">저장하기</button>
+        </div>
+
+        <div class="actions" style="margin-top:24px">
+          <button type="button" class="btn btn-ghost" id="mypage-logout" data-i18n="mypage.logout">로그아웃</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 완료 -->
     <section class="screen" id="screen-done" aria-label="신청 완료" data-i18n-aria="aria.done">
       <div class="done">
@@ -557,6 +644,7 @@
           <div id="done-phone" class="hidden">
             <a class="btn btn-primary" id="done-phone-link" href="#" data-i18n="done.call">전화하기</a>
           </div>
+          <button type="button" class="btn btn-primary" id="done-login" data-go="login" data-i18n="done.login">로그인하기</button>
           <button type="button" class="btn btn-ghost" data-go="intro" data-i18n="done.home">처음으로</button>
         </div>
       </div>
@@ -587,6 +675,8 @@
         <a href="./privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
         <a href="#inyeon" data-go="inyeon" data-i18n="footer.inyeon">인연·동행 모임</a>
         <a href="#signup" data-go="signup" data-i18n="footer.signup">회원가입</a>
+        <a href="#login" data-go="login" data-i18n="footer.login">로그인</a>
+        <a href="#mypage" data-go="mypage" data-i18n="footer.mypage">내 정보</a>
         <a href="#contact" data-go="contact" data-i18n="footer.contact">문의</a>
       </div>
       <p class="footer-copy">&copy; <span data-bind="name">윤슬살롱</span></p>

@@ -38,3 +38,10 @@ window.APP_CONFIG = {
 
 - 안드로이드(Chrome): 메뉴 → 홈 화면에 추가
 - 아이폰(Safari): 공유 버튼 → 홈 화면에 추가
+
+
+## 회원 로그인
+
+휴대폰 번호+비밀번호, 카카오 간편 로그인은 Supabase Auth로 동작합니다.
+`config.js`의 `supabaseUrl`과 `supabaseAnonKey`를 채우기 전에는 로그인 화면만 안내 문구가 보입니다.
+비밀번호는 가입 신청 메일로 보내지 않습니다.
