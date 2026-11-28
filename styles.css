@@ -136,40 +136,74 @@ a { color: inherit; }
 .hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(80% 70% at 100% -10%, rgba(212, 175, 98, 0.18), transparent 55%),
-    radial-gradient(70% 50% at -10% 110%, rgba(212, 175, 98, 0.10), transparent 50%),
-    var(--navy);
+  background: var(--navy);
   color: #F6F1E6;
-  padding: 28px 22px 36px;
+  padding: 0 0 28px;
 }
 
-.hero-deco {
+.hero-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 260px;
+  max-height: 420px;
+  background: var(--navy);
+}
+
+.hero-visual picture,
+.hero-cover {
   position: absolute;
-  right: -36px;
-  top: -28px;
-  width: 200px;
-  height: 200px;
-  opacity: 0.16;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 28, 46, 0.12) 0%,
+    rgba(15, 28, 46, 0.28) 38%,
+    rgba(15, 28, 46, 0.78) 68%,
+    rgba(15, 28, 46, 0.96) 100%
+  );
+}
+
+.hero-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 28px 22px 12px;
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  padding: 10px 22px 8px;
+  background: var(--navy);
 }
 
 .hero-rule {
-  position: relative;
   width: 48px;
   height: 2px;
   background: var(--gold);
-  margin: 4px 0 20px;
+  margin: 0 0 14px;
 }
 
 .hero-tag {
-  position: relative;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-size: 32px;
   line-height: 1.35;
   letter-spacing: -0.04em;
   font-weight: 800;
   color: #FFFcf6;
+  text-shadow: 0 1px 8px rgba(15, 28, 46, 0.35);
 }
 
 .hero-tag em {
@@ -178,12 +212,12 @@ a { color: inherit; }
 }
 
 .hero .lead {
-  position: relative;
-  margin: 0 0 24px;
+  margin: 0;
   font-size: 18px;
-  color: #D5D0C6;
+  color: #E6E0D4;
   font-weight: 500;
   max-width: 34em;
+  text-shadow: 0 1px 6px rgba(15, 28, 46, 0.35);
 }
 
 .actions { display: flex; flex-direction: column; gap: 10px; position: relative; }
@@ -239,12 +273,20 @@ a { color: inherit; }
 }
 
 .hero-note {
-  position: relative;
   margin: 16px 0 0;
   font-size: 15px;
   color: #B8B3A8;
   text-align: center;
   font-weight: 500;
+}
+
+.hero-credit {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #8E8A82;
+  text-align: right;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .note {

@@ -1,4 +1,4 @@
-const CACHE = "senior-moim-v3";
+const CACHE = "senior-moim-v4";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -17,7 +17,9 @@ const PRECACHE = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/favicon.png"
+  "./icons/favicon.png",
+  "./images/hero-cover.webp",
+  "./images/hero-cover.jpg"
 ];
 
 self.addEventListener("install", (event) => {

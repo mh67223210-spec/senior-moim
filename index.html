@@ -42,19 +42,31 @@
 
     <!-- 소개 -->
     <section class="screen is-active" id="screen-intro" aria-label="소개">
+      <!-- Cover photo: Pexels #34223018, Nguyễn Tiến Thịnh, Pexels License (free commercial use, attribution not required) -->
       <div class="hero">
-        <img class="hero-deco" src="./icons/mark.svg" alt="" />
-        <div class="hero-rule" aria-hidden="true"></div>
-        <h1 class="hero-tag">인생의 황금 시간,<br /><em>골드타임과 함께</em></h1>
-        <p class="lead">
-          맛있는 체험을 하고, 사진과 블로그를 배우며,
-          건강하고 여유로운 일상을 함께 만들어 갑니다.
-        </p>
-        <div class="actions">
-          <button type="button" class="btn btn-gold" data-go="signup">회원가입 하기</button>
-          <button type="button" class="btn btn-outline-gold" data-go="benefits">등급·혜택 살펴보기</button>
+        <div class="hero-visual">
+          <picture>
+            <source type="image/webp" srcset="./images/hero-cover.webp" />
+            <img class="hero-cover" src="./images/hero-cover.jpg" alt="나들이를 함께하는 어르신들" width="1600" height="1161" />
+          </picture>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-rule" aria-hidden="true"></div>
+            <h1 class="hero-tag">인생의 황금 시간,<br /><em>골드타임과 함께</em></h1>
+            <p class="lead">
+              맛있는 체험을 하고, 사진과 블로그를 배우며,
+              건강하고 여유로운 일상을 함께 만들어 갑니다.
+            </p>
+          </div>
         </div>
-        <p class="hero-note">결제는 상담 후에 진행됩니다. 신청만 남겨 주세요.</p>
+        <div class="hero-actions">
+          <div class="actions">
+            <button type="button" class="btn btn-gold" data-go="signup">회원가입 하기</button>
+            <button type="button" class="btn btn-outline-gold" data-go="benefits">등급·혜택 살펴보기</button>
+          </div>
+          <p class="hero-note">결제는 상담 후에 진행됩니다. 신청만 남겨 주세요.</p>
+          <p class="hero-credit">사진 Nguyễn Tiến Thịnh · Pexels</p>
+        </div>
       </div>
 
       <div class="section">
