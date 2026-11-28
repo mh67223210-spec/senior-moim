@@ -1,11 +1,18 @@
-const CACHE = "senior-moim-v1";
+const CACHE = "senior-moim-v2";
 const PRECACHE = [
   "./",
   "./index.html",
+  "./privacy.html",
   "./styles.css",
   "./app.js",
   "./config.js",
   "./manifest.json",
+  "./icons/logo.svg",
+  "./icons/logo-on-dark.svg",
+  "./icons/wordmark.svg",
+  "./icons/wordmark-on-dark.svg",
+  "./icons/mark.svg",
+  "./icons/mark-on-navy.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

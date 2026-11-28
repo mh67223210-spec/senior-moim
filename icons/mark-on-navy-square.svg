@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="골드타임">
+  <rect width="128" height="128" rx="0" fill="#0F1C2E"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#D4AF62" stroke-width="3.2"/>
+  <circle cx="64" cy="64" r="39" fill="none" stroke="#D4AF62" stroke-width="1.15" opacity="0.9"/>
+  <line x1="64.00" y1="35.00" x2="64.00" y2="26.50" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
+  <line x1="80.50" y1="35.42" x2="82.75" y2="31.52" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="92.58" y1="47.50" x2="96.48" y2="45.25" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="93.00" y1="64.00" x2="101.50" y2="64.00" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
+  <line x1="92.58" y1="80.50" x2="96.48" y2="82.75" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="80.50" y1="92.58" x2="82.75" y2="96.48" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="64.00" y1="93.00" x2="64.00" y2="101.50" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
+  <line x1="47.50" y1="92.58" x2="45.25" y2="96.48" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="35.42" y1="80.50" x2="31.52" y2="82.75" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="35.00" y1="64.00" x2="26.50" y2="64.00" stroke="#D4AF62" stroke-width="2.35" stroke-linecap="round"/>
+  <line x1="35.42" y1="47.50" x2="31.52" y2="45.25" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="47.50" y1="35.42" x2="45.25" y2="31.52" stroke="#D4AF62" stroke-width="1.25" stroke-linecap="round"/>
+  <circle cx="64" cy="61" r="14.5" fill="#D4AF62"/>
+</svg>

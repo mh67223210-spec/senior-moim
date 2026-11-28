@@ -1,35 +1,58 @@
 (function () {
   "use strict";
 
-  const cfg = window.APP_CONFIG || { name: "[모임 이름]", phone: "[연락처]", email: "mh67223210@gmail.com" };
+  const cfg = window.APP_CONFIG || {
+    name: "골드타임",
+    phone: "[연락처]",
+    email: "mh67223210@gmail.com",
+    representative: "[대표자 성명]",
+    businessNumber: "[사업자등록번호]",
+    address: "[사업장 주소]"
+  };
   const hasPhone = !!(cfg.phone && cfg.phone.trim() && !cfg.phone.includes("["));
   const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(cfg.email);
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
+  function isPlaceholder(value) {
+    return !value || String(value).indexOf("[") !== -1;
+  }
+
   function applyConfig() {
-    $$("[data-bind='name']").forEach((el) => {
-      el.textContent = cfg.name;
+    const bindings = {
+      name: cfg.name || "골드타임",
+      phone: cfg.phone || "[연락처]",
+      representative: cfg.representative || "[대표자 성명]",
+      businessNumber: cfg.businessNumber || "[사업자등록번호]",
+      address: cfg.address || "[사업장 주소]"
+    };
+
+    Object.keys(bindings).forEach((key) => {
+      $$("[data-bind='" + key + "']").forEach((el) => {
+        el.textContent = bindings[key];
+        if (isPlaceholder(bindings[key])) el.classList.add("is-placeholder");
+        else el.classList.remove("is-placeholder");
+      });
     });
-    document.title = cfg.name + " 회원가입";
+
+    document.title = (cfg.name || "골드타임") + " 회원가입";
     const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-    if (appleTitle) appleTitle.setAttribute("content", cfg.name);
+    if (appleTitle) appleTitle.setAttribute("content", cfg.name || "골드타임");
 
     const themeColor = $("#theme-color-meta");
-    if (themeColor) themeColor.setAttribute("content", "#C14E1E");
+    if (themeColor) themeColor.setAttribute("content", "#0F1C2E");
 
-    // Dynamic manifest so the home-screen name follows config.js
     const manifest = {
-      name: cfg.name,
-      short_name: cfg.name,
-      description: "부산 어르신 모임 회원가입",
+      name: cfg.name || "골드타임",
+      short_name: cfg.name || "골드타임",
+      description: "인생의 황금 시간, 골드타임과 함께. 부산 어르신 모임 회원가입.",
       start_url: "./index.html",
       scope: "./",
       display: "standalone",
       orientation: "portrait",
-      background_color: "#F6EFE4",
-      theme_color: "#C14E1E",
+      background_color: "#F6F1E6",
+      theme_color: "#0F1C2E",
       lang: "ko",
       icons: [
         { src: "./icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
@@ -59,11 +82,25 @@
       }
     }
 
+    const phoneRow = $("#footer-phone-row");
+    if (phoneRow && !hasPhone) {
+      phoneRow.classList.add("hidden");
+    }
+
+    const contactPhone = $("#contact-phone-value");
+    if (contactPhone && hasPhone) {
+      contactPhone.innerHTML = "";
+      const a = document.createElement("a");
+      a.href = "tel:" + cfg.phone.replace(/[^0-9+]/g, "");
+      a.textContent = cfg.phone;
+      contactPhone.appendChild(a);
+    }
+
     document.documentElement.classList.add("ready");
   }
 
   /* ---------- screens ---------- */
-  const SCREENS = ["intro", "benefits", "signup", "done"];
+  const SCREENS = ["intro", "benefits", "signup", "contact", "done"];
 
   function currentScreen() {
     const hash = (location.hash || "#intro").replace("#", "");
@@ -80,6 +117,8 @@
     });
     const tabbar = $(".tabbar");
     if (tabbar) tabbar.classList.toggle("is-hidden", name === "done");
+    const footer = $("#site-footer");
+    if (footer) footer.classList.toggle("hidden", name === "done");
     window.scrollTo(0, 0);
     if (push !== false) {
       const next = "#" + name;
@@ -103,23 +142,23 @@
 
   function updateInstallCard() {
     const card = $("#install-card");
+    if (!card) return;
     const ios = $("#install-ios");
     const android = $("#install-android");
     const installed = $("#install-done");
-    if (!card) return;
     if (isStandalone()) {
-      ios.classList.add("hidden");
-      android.classList.add("hidden");
-      installed.classList.remove("hidden");
+      if (ios) ios.classList.add("hidden");
+      if (android) android.classList.add("hidden");
+      if (installed) installed.classList.remove("hidden");
       return;
     }
-    installed.classList.add("hidden");
+    if (installed) installed.classList.add("hidden");
     if (isIos()) {
-      ios.classList.remove("hidden");
-      android.classList.add("hidden");
+      if (ios) ios.classList.remove("hidden");
+      if (android) android.classList.add("hidden");
     } else {
-      ios.classList.add("hidden");
-      android.classList.remove("hidden");
+      if (ios) ios.classList.add("hidden");
+      if (android) android.classList.remove("hidden");
     }
   }
 
@@ -130,7 +169,7 @@
     if (btn) btn.classList.remove("hidden");
   });
 
-  /* ---------- form ---------- */
+  /* ---------- form (fields and payload must stay the same) ---------- */
   const TIER_LABELS = {
     general: "일반회원 (가입 신청)",
     premium: "프리미엄 (준비중 · 알림 신청)",
@@ -288,7 +327,6 @@
         data = await res.json();
       } catch (_) {}
 
-      // formsubmit returns success even when asking the owner to confirm the email
       if (!res.ok && !(data && (data.success === "true" || data.success === true))) {
         throw new Error((data && data.message) || "전송에 실패했습니다.");
       }
@@ -342,10 +380,8 @@
     const phone = $("#field-phone");
     if (phone) {
       phone.addEventListener("input", () => {
-        const start = phone.selectionStart;
         const before = phone.value;
         phone.value = formatPhone(phone.value);
-        // keep caret at end for simplicity after format
         if (phone.value.length >= before.length) {
           try { phone.setSelectionRange(phone.value.length, phone.value.length); } catch (_) {}
         }

@@ -1,13 +1,13 @@
 {
-  "name": "[모임 이름]",
-  "short_name": "[모임 이름]",
-  "description": "부산 어르신 모임 회원가입",
+  "name": "골드타임",
+  "short_name": "골드타임",
+  "description": "인생의 황금 시간, 골드타임과 함께. 부산 어르신 모임 회원가입.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F6EFE4",
-  "theme_color": "#C14E1E",
+  "background_color": "#F6F1E6",
+  "theme_color": "#0F1C2E",
   "lang": "ko",
   "icons": [
     {
