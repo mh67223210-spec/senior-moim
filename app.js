@@ -100,7 +100,7 @@
   }
 
   /* ---------- screens ---------- */
-  const SCREENS = ["intro", "benefits", "signup", "contact", "done"];
+  const SCREENS = ["intro", "benefits", "inyeon", "signup", "contact", "done"];
 
   function currentScreen() {
     const hash = (location.hash || "#intro").replace("#", "");
@@ -305,6 +305,7 @@
       희망등급: TIER_LABELS[tier] || tier,
       추천인: $("#field-referrer").value.trim() || "(없음)",
       문의사항: $("#field-memo").value.trim() || "(없음)",
+      인연동행관심: ($("#field-inyeon") && $("#field-inyeon").checked) ? "관심 있음" : "관심 없음",
       개인정보동의: "동의함"
     };
 
@@ -365,6 +366,10 @@
             radio.checked = true;
             updateChoiceStyles();
           }
+        }
+        if (goBtn.dataset.inyeon) {
+          const box = $("#field-inyeon");
+          if (box) box.checked = true;
         }
         go(target);
       }

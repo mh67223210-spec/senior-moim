@@ -814,8 +814,8 @@ body.is-page { padding-bottom: 0; background: var(--ivory); }
   transform: translateX(-50%);
   width: min(480px, 100%);
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 2px;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 0;
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   background: color-mix(in srgb, var(--ivory) 92%, transparent);
   backdrop-filter: blur(14px);
@@ -837,13 +837,67 @@ body.is-page { padding-bottom: 0; background: var(--ivory); }
   font-size: 13px;
   font-weight: 800;
   color: var(--muted);
-  padding: 4px 2px;
+  padding: 4px 0;
 }
 .tab svg { width: 22px; height: 22px; }
 .tab.is-active {
   color: var(--navy);
   background: var(--gold-soft);
 }
+
+
+/* 인연·동행 모임 */
+.soon-badge {
+  background: var(--ivory-deep);
+  color: var(--muted);
+  display: block;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin: 0 0 10px;
+}
+.inyeon-teaser .btn { margin-top: 14px; min-height: 52px; font-size: 18px; }
+.notice-box {
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.notice-box h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.notice-box ul {
+  margin: 0;
+  padding: 0 0 0 1.15em;
+}
+.notice-box li {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.notice-box li:last-child { margin-bottom: 0; }
+.field-hint {
+  margin: 8px 2px 0;
+  font-size: 16px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.interest-field {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px 14px 14px;
+}
+.interest-agree { padding-top: 8px; }
 
 .hidden { display: none !important; }
 

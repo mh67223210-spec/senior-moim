@@ -1,4 +1,4 @@
-const CACHE = "senior-moim-v2";
+const CACHE = "senior-moim-v3";
 const PRECACHE = [
   "./",
   "./index.html",
